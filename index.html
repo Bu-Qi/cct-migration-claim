@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="查询 QKI 链上的 CCT 迁移额度与领取状态。">
+  <meta name="theme-color" content="#0b1215">
+  <title>CCT 迁移领取</title>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script type="module" src="./assets/claim.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap header-content">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">C</span><span>CCT 迁移领取</span></a>
+      <button type="button" id="connect" class="button outline">连接钱包</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div class="network"><span aria-hidden="true"></span>QKI 主网</div>
+      <h1>领取迁移 CCT</h1>
+      <p>查询钱包的迁移额度，连接同一地址的钱包后即可领取。</p>
+    </div>
+    <div class="grid">
+      <section class="panel claim" aria-labelledby="query-title">
+        <h2 id="query-title">查询领取资格</h2>
+        <form id="lookup">
+          <label for="address">钱包地址</label>
+          <div class="inputs">
+            <input id="address" name="address" placeholder="0x…" maxlength="42" spellcheck="false" autocomplete="off" autocapitalize="off" required>
+            <button class="button outline" id="query" type="submit">查询</button>
+          </div>
+        </form>
+        <div class="allocation">
+          <span id="amount-label">迁移额度</span>
+          <div class="amount"><strong id="amount" aria-labelledby="amount-label">—</strong> <span>CCT</span></div>
+          <p class="status" id="status" role="status">输入地址，或连接钱包自动查询。</p>
+        </div>
+        <button type="button" id="claim" class="button primary" disabled>领取 CCT</button>
+        <a id="tx" class="tx" target="_blank" rel="noopener noreferrer" hidden>查看链上交易</a>
+      </section>
+      <aside class="panel details" aria-labelledby="details-title">
+        <h2 id="details-title">领取信息</h2>
+        <dl>
+          <dt>网络</dt><dd>QKI 主网 <span class="secondary">· 20181205</span></dd>
+          <dt>领取合约</dt><dd><a href="https://qkiscan.io/address/0x6Bbd6E59A884521BEEc4e9b41D1244dAFc979915" target="_blank" rel="noopener noreferrer">0x6Bbd…9915</a></dd>
+          <dt>手续费</dt><dd>由钱包支付 QKI Gas</dd>
+        </dl>
+        <p class="note">每个地址可领取一次。连接钱包后，请在钱包内确认交易。领取无需代币授权。</p>
+        <a href="https://cct.qki.dev/" target="_blank" rel="noopener noreferrer">访问 CCT 官方页面</a>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
